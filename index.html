@@ -302,33 +302,16 @@ permalink: /
                     </div>
                     <div class="blog-body" id="blog-body">
                         <div class="blog-body-inner">
-                            <div class="posts"><article class="post-card" data-reveal>
-    <a class="post-card-media" href="/kurzgeschichten/2024/09/11/zeitlaueftab.html" tabindex="-1" aria-hidden="true"><img src="images/posts/kurzgeschichte.jpg" alt="" loading="lazy"></a>
+                            <div class="posts">{% for post in site.posts limit:3 %}<article class="post-card" data-reveal>
+    <a class="post-card-media" href="{{ post.url | relative_url }}" tabindex="-1" aria-hidden="true"><img src="{{ post.coverImage | default: '/images/posts/sdf-1540x800.png' | relative_url }}" alt="" loading="lazy"></a>
     <div class="post-card-body">
-        <p class="post-card-meta"><span class="post-card-tag">Kurzgeschichten</span></p>
-        <h3 class="post-card-title"><a href="/kurzgeschichten/2024/09/11/zeitlaueftab.html">Die Zeit läuft ab.</a></h3>
-        <p class="post-card-excerpt">Die Vorhänge raschelten, bewegt von einer der letzten Sommerböen dieses Jahres. Die mittlerweile schwachen Sonnenstrahlen suchten sich ihren Weg in das Zimmer&hellip;</p>
-        <a class="post-card-link" href="/kurzgeschichten/2024/09/11/zeitlaueftab.html">Weiterlesen <span aria-hidden="true">&rarr;</span></a>
+        <p class="post-card-meta">{% for cat in post.categories %}<span class="post-card-tag">{{ cat }}</span>{% endfor %}</p>
+        <h3 class="post-card-title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
+        <p class="post-card-excerpt">{{ post.excerpt | strip_html | normalize_whitespace | truncatewords: 28, "&hellip;" }}</p>
+        <a class="post-card-link" href="{{ post.url | relative_url }}">Weiterlesen <span aria-hidden="true">&rarr;</span></a>
     </div>
 </article>
-<article class="post-card" data-reveal>
-    <a class="post-card-media" href="/meinung/2020/09/08/warum-jeder-etwas-zu-verbergen-hat.html" tabindex="-1" aria-hidden="true"><img src="images/posts/pexels-photomix-company-96612.jpg" alt="" loading="lazy"></a>
-    <div class="post-card-body">
-        <p class="post-card-meta"><span class="post-card-tag">Meinung</span></p>
-        <h3 class="post-card-title"><a href="/meinung/2020/09/08/warum-jeder-etwas-zu-verbergen-hat.html">Warum jeder etwas zu verbergen hat</a></h3>
-        <p class="post-card-excerpt">Max Mustermann ist ein imaginärer Teamleiter in einer oberösterreichischen Versicherung. Er hat ein kleines Haus am Stadtrand von Linz, eine Frau, zwei Kinder und einen Hund&hellip;</p>
-        <a class="post-card-link" href="/meinung/2020/09/08/warum-jeder-etwas-zu-verbergen-hat.html">Weiterlesen <span aria-hidden="true">&rarr;</span></a>
-    </div>
-</article>
-<article class="post-card" data-reveal>
-    <a class="post-card-media" href="/anleitungen/2020/05/31/dateien-lesen-schreiben-und-verschieben-in-java-fur-anfanger.html" tabindex="-1" aria-hidden="true"><img src="images/posts/icon-2488093_1280.png" alt="" loading="lazy"></a>
-    <div class="post-card-body">
-        <p class="post-card-meta"><span class="post-card-tag">Anleitungen</span></p>
-        <h3 class="post-card-title"><a href="/anleitungen/2020/05/31/dateien-lesen-schreiben-und-verschieben-in-java-fur-anfanger.html">Dateien lesen, bearbeiten, verschieben und löschen mit Java für Anfänger</a></h3>
-        <p class="post-card-excerpt">Als Java-Entwickler merkt man manchmal, dass das Java Ökosystem etwas verwirrend sein kann. So ist auch der Umgang mit Dateien nicht auf den ersten Blick ganz klar&hellip;</p>
-        <a class="post-card-link" href="/anleitungen/2020/05/31/dateien-lesen-schreiben-und-verschieben-in-java-fur-anfanger.html">Weiterlesen <span aria-hidden="true">&rarr;</span></a>
-    </div>
-</article></div>
+{% endfor %}</div>
                             <div class="blog-actions"><a class="btn btn--sunset" href="/blog/">Alle Beiträge lesen</a></div>
                         </div>
                     </div>
