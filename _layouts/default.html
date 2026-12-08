@@ -7,7 +7,8 @@
     <title>{% if page.title %}{{ page.title }} &ndash; {% endif %}Christopher Gusenbauer</title>
     <link rel="preload" as="font" href="{{ '/fonts/sora-latin.woff2' | relative_url }}" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="{{ '/styles.css' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}">
-    <link rel="shortcut icon" href="{{ '/favicon.ico' | relative_url }}">
+    {% for css in page.extra_css %}<link rel="stylesheet" href="{{ css | relative_url }}">
+    {% endfor %}<link rel="shortcut icon" href="{{ '/favicon.ico' | relative_url }}">
     {% seo title=false %}
 </head>
 <body class="page">
@@ -19,5 +20,7 @@
     </main>
     {% include site_footer.html %}
     <script src="{{ '/index.js' | relative_url }}?v={{ site.time | date: '%Y%m%d%H%M%S' }}"></script>
+    {% for js in page.extra_js %}<script src="{{ js | relative_url }}" defer></script>
+    {% endfor %}
 </body>
 </html>

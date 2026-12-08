@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900">
+<rect width="1600" height="900" fill="#1b0f31"/>
+<rect x="480" y="150" width="640" height="640" fill="#3d2566"/>
+<rect x="480" y="150" width="640" height="213" fill="#ff746d" opacity="0.16"/>
+<rect x="480" y="150" width="640" height="640" fill="none" stroke="#fdf9f0" stroke-width="5"/>
+<line x1="480" y1="363" x2="1120" y2="363" stroke="#fdf9f0" stroke-width="5"/>
+<line x1="420" y1="150" x2="1180" y2="150" stroke="#fdf9f0" stroke-width="10"/>
+<circle cx="800" cy="105" r="20" fill="#f8443b" stroke="#fdf9f0" stroke-width="4"/>
+<g stroke="#fdf9f0" stroke-width="5" font-family="Arial,sans-serif" font-weight="700" font-size="40" text-anchor="middle">
+<circle cx="580" cy="250" r="40" fill="#ff746d"/><circle cx="800" cy="210" r="40" fill="#ffcf87"/><circle cx="1020" cy="250" r="40" fill="#ff746d"/>
+<circle cx="800" cy="410" r="40" fill="#9a8ff0"/><circle cx="580" cy="660" r="40" fill="#9a8ff0"/><circle cx="1020" cy="660" r="40" fill="#9a8ff0"/>
+</g>
+<g fill="#120a24" font-family="Arial,sans-serif" font-weight="700" font-size="38" text-anchor="middle" dominant-baseline="central">
+<text x="580" y="250">4</text><text x="800" y="210">3</text><text x="1020" y="250">2</text>
+<text x="800" y="410">6</text><text x="580" y="660">5</text><text x="1020" y="660">1</text>
+</g>
+</svg>

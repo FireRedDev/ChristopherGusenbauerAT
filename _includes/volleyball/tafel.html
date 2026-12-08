@@ -1,0 +1,38 @@
+<div class="vb vb-wide" id="vb-tafel">
+<div class="vb-main">
+<div class="vb-board">
+<svg viewBox="0 0 400 390" role="img" aria-label="Eigene Feldhälfte von oben, Netz oben">
+<rect x="50" y="40" width="300" height="300" fill="#3d2566"/>
+<g id="vb-zones" class="vb-pl"></g>
+<rect x="50" y="40" width="300" height="300" fill="none" stroke="#fdf9f0" stroke-width="2.5"/>
+<line x1="50" y1="140" x2="350" y2="140" stroke="#fdf9f0" stroke-width="2.5"/>
+<line x1="30" y1="40" x2="370" y2="40" stroke="#fdf9f0" stroke-width="5"/>
+<circle cx="30" cy="40" r="4" fill="#fdf9f0"/><circle cx="370" cy="40" r="4" fill="#fdf9f0"/>
+<text x="356" y="136" fill="#fdf9f0" font-size="13" font-family="Arial,sans-serif">3 m</text>
+<text x="372" y="28" fill="#fdf9f0" font-size="13" font-family="Arial,sans-serif" text-anchor="end">Netz</text>
+<text x="200" y="362" fill="#fdf9f0" font-size="13" font-family="Arial,sans-serif" text-anchor="middle">Grundlinie</text>
+<text x="50" y="362" fill="#fdf9f0" font-size="13" font-family="Arial,sans-serif">links</text>
+<text x="350" y="362" fill="#fdf9f0" font-size="13" font-family="Arial,sans-serif" text-anchor="end">rechts</text>
+<g id="vb-atk" class="vb-pl" style="transform:translate(200px,18px)"><circle r="9" fill="#f8443b" stroke="#fdf9f0" stroke-width="2"/></g>
+<g id="vb-players"></g>
+</svg>
+</div>
+<div class="vb-ctl">
+<div><div class="vb-lb">Abwehrsystem</div><div class="vb-seg" id="vb-sys"><button type="button" class="on" data-v="vor">Mitte vor</button><button type="button" data-v="hinten">Mitte hinten</button></div></div>
+<div><div class="vb-lb">Zuspieler</div><div class="vb-seg" id="vb-set"><button type="button" class="on" data-v="3">stellt von 3</button><button type="button" data-v="2">stellt von 2</button></div></div>
+<div><div class="vb-lb">Wer vorne kann nicht blocken?</div><div class="vb-seg" id="vb-nob"><button type="button" class="on" data-v="0">alle können</button><button type="button" data-v="4">die 4</button><button type="button" data-v="3">die 3</button><button type="button" data-v="2">die 2</button></div></div>
+<div><div class="vb-lb">Zuständigkeitsbereiche</div><div class="vb-seg" id="vb-zon"><button type="button" class="on" data-v="1">anzeigen</button><button type="button" data-v="0">ausblenden</button></div></div>
+<div><div class="vb-lb">Situation</div><div class="vb-seg" id="vb-sit"><button type="button" data-v="annahme">Annahme</button><button type="button" class="on" data-v="grund">Grundstellung</button><button type="button" data-v="links">Angriff links</button><button type="button" data-v="mitte">Angriff Mitte</button><button type="button" data-v="rechts">Angriff rechts</button></div></div>
+<div class="vb-now" id="vb-now" aria-label="Aktive Auswahl"></div>
+<div class="vb-cap" id="vb-cap" aria-live="polite"></div>
+<div class="vb-legend">
+<span><i class="vb-dot" style="background:var(--vb-front)"></i>vorne (4, 3, 2)</span>
+<span><i class="vb-dot" style="background:var(--vb-back)"></i>hinten (5, 6, 1)</span>
+<span><i class="vb-dot" style="background:var(--vb-setter)"></i>Zuspieler</span>
+<span><i class="vb-dot vb-dot--sm" style="background:var(--vb-atk)"></i>gegnerischer Angriff</span>
+<span><i class="vb-dot vb-ring"></i>blockt gerade</span>
+<span><i class="vb-dot vb-ring vb-ring--dash"></i>kann nicht blocken</span>
+</div>
+</div>
+</div>
+</div>
