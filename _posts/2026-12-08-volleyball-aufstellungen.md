@@ -10,7 +10,7 @@ extra_js:
   - /assets/volleyball/volleyball.js
 ---
 
-Es gibt diesen einen Moment, den jede Hobbyrunde kennt. Der Gegner schlägt, nicht einmal besonders hart. Der Ball fliegt genau zwischen zwei Spieler. Beide machen einen halben Schritt, beide bleiben stehen, und der Ball tupft in aller Ruhe auf den Hallenboden. Dann schauen sich die zwei an und sagen gleichzeitig: "Ich dachte, du nimmst ihn."
+Es gibt diesen einen Moment, den jede Hobby-Volleyballrunde kennt. Der Gegner schlägt, nicht einmal besonders hart. Der Ball fliegt genau zwischen zwei Spieler. Beide machen einen halben Schritt, beide bleiben stehen, und der Ball tupft in aller Ruhe auf den Hallenboden. Dann schauen sich die zwei an und sagen gleichzeitig: "Ich dachte, du nimmst ihn."
 
 Schuld ist in diesem Moment niemand. Es hat nur keiner gewusst, wessen Ball das war. Und das liegt selten am Können. Es liegt daran, dass in den meisten Hobbyrunden nie jemand ausgemacht hat, wer wo steht.
 
@@ -18,11 +18,15 @@ Im Verein zeichnet das der Trainer auf eine Taktiktafel. In der Hobbyrunde gibt 
 
 ## Wessen Ball ist das?
 
-Oben ist das Netz, unten die Grundlinie, links und rechts gelten aus eurer Sicht. Du wählst das Abwehrsystem, wer stellt und was der Gegner gerade macht. Dann laufen die Spieler dorthin, wo sie hingehören.
+Oben ist das Netz, unten die Grundlinie, links und rechts gelten aus Sicht der eigenen Mannschaft. Man wählt das Abwehrsystem, wer stellt und was der Gegner gerade macht. Dann laufen die Spieler dorthin, wo sie hingehören.
 
 Die Farbflächen sind die eigentliche Antwort auf den Moment von vorhin. Sie zeigen, wer für welchen Bereich zuständig ist, und die Regel dahinter ist simpel. Wer am nächsten steht, nimmt den Ball. Blocker haben keinen eigenen Bereich, die sind mit dem Block beschäftigt. Der Zuspieler bekommt nur einen schmalen Streifen am Netz, weil er den zweiten Ball spielen soll und nicht den ersten.
 
 {% include volleyball/tafel.html %}
+
+Ob es sitzt, merkt man erst, wenn man selbst entscheiden muss. Das Quiz stellt zwei Arten von Fragen: Wo steht ein bestimmter Spieler, und wer nimmt diesen Ball? Danach zeigt die Tafel die Lösung mit allen Bereichen.
+
+{% include volleyball/quiz.html %}
 
 Was die Tafel nicht kann, ist die Grenze zwischen zwei Flächen auflösen. Dort hilft nur ein lautes "Hab!". Wer zur Feldmitte läuft, nimmt den Ball und ruft. Klingt banal. Probiert es trotzdem einmal einen ganzen Abend lang.
 
@@ -41,11 +45,5 @@ Wichtiger als die Wahl selbst ist, dass alle dieselbe getroffen haben. Einmal pr
 Blocken soll, wer es am besten kann, nicht wer zufällig vorne Mitte steht. Kann die Mitte nicht blocken, übernimmt der Zuspieler, wenn er größer ist. Sonst lasst den Block weg. Dann gehen die Vorderspieler zwei, drei Meter vom Netz zurück und die 6 auf fünf bis sechs Meter, weil die harten Bälle durch die Mitte kommen.
 
 Und der Zuspieler bleibt vorne. Läuft er hinten mit abwehren, stellt danach niemand. Muss er doch einmal den ersten Ball spielen, ruft er "Stellen!", und wer dem Netz am nächsten ist, springt ein. Das ist dieselbe Idee wie beim "Hab!". Es geht immer darum, dass ein einziges Wort reicht, damit alle wissen, wer dran ist.
-
-## Probe aufs Exempel
-
-Lesen ist das eine. Ob es sitzt, merkt man erst, wenn man selbst entscheiden muss. Das Quiz stellt dir zwei Arten von Fragen: Wo steht ein bestimmter Spieler, und wer nimmt diesen Ball? Danach zeigt die Tafel die Lösung mit allen Bereichen.
-
-{% include volleyball/quiz.html %}
 
 Im Verein kommt noch einiges dazu, ein Libero etwa oder ein Zuspieler, der von hinten nach vorne läuft. Für die Hobbyrunde braucht es das nicht. Es braucht nur, dass beim nächsten Ball zwischen zwei Leuten einer von beiden vorher weiß, dass es seiner ist. Und dass er es sagt.
