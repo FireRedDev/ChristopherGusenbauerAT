@@ -149,7 +149,7 @@ function flight(x,y,q){
 
 function newQ(){
   cancelAnimationFrame(raf);const type=Math.random()<.5?'pos':'ball';
-  const q={s:pick(['vor','hinten']),z:pick(['3','2']),t:pick(type==='pos'?['annahme','grund','links','mitte','rechts','links','mitte','rechts']:['annahme','links','mitte','rechts','links','mitte','rechts']),nb:pick(['0','0','0','4','3','2'])};
+  const q={s:pick(['vor','hinten']),z:pick(['3','2']),t:pick(['annahme','links','mitte','rechts','links','mitte','rechts']),nb:pick(['0','0','0','4','3','2'])};
   if(q.t==='annahme')q.nb='0';
   Object.assign(q,calc(q.s,q.z,q.t,q.nb));q.type=type;q.done=false;
   qsvg.innerHTML=COURT;
