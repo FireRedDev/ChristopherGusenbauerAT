@@ -1350,10 +1350,7 @@ a { color: inherit; }
   font-size: var(--font-size-l);
   font-weight: 700;
   font-variant-numeric: tabular-nums;
-  background: var(--grad-brand);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--coral-400);
   line-height: 1.15;
 }
 
@@ -1701,11 +1698,11 @@ a { color: inherit; }
 }
 
 .cv-card-label {
-  font-size: var(--font-size-sm);
+  font-family: var(--font-display);
+  font-size: var(--font-size-md);
   font-weight: 700;
-  letter-spacing: var(--tracking-label);
-  text-transform: uppercase;
-  color: var(--coral-300);
+  line-height: 1.15;
+  color: var(--text-bright);
   margin-bottom: 0.7rem;
 }
 
