@@ -28,7 +28,7 @@ Ob es sitzt, merkt man erst, wenn man selbst entscheiden muss. Das Quiz stellt z
 
 {% include volleyball/quiz.html %}
 
-Was die Tafel nicht kann, ist die Grenze zwischen zwei Flächen auflösen. Dort hilft nur ein lautes "Hab!". Wer zur Feldmitte läuft, nimmt den Ball und ruft. Klingt banal. Probiert es trotzdem einmal einen ganzen Abend lang.
+Was die Tafel nicht kann, ist die Grenze zwischen zwei Flächen auflösen. Dort hilft nur ein lautes "Hab!". Wer zur Feldmitte läuft, nimmt den Ball und ruft. Klingt banal. Man sollte es trotzdem einmal einen ganzen Abend lang probieren.
 
 ## Die eine Entscheidung vor dem Spiel
 
@@ -42,7 +42,7 @@ Wichtiger als die Wahl selbst ist, dass alle dieselbe getroffen haben. Einmal pr
 
 ## Was sonst noch hilft
 
-Blocken soll, wer es am besten kann, nicht wer zufällig vorne Mitte steht. Kann die Mitte nicht blocken, übernimmt der Zuspieler, wenn er größer ist. Sonst lasst den Block weg. Dann gehen die Vorderspieler zwei, drei Meter vom Netz zurück und die 6 auf fünf bis sechs Meter, weil die harten Bälle durch die Mitte kommen.
+Blocken soll, wer es am besten kann, nicht wer zufällig vorne Mitte steht. Kann die Mitte nicht blocken, übernimmt der Zuspieler, wenn er größer ist. Sonst lässt man den Block besser weg. Dann gehen die Vorderspieler zwei, drei Meter vom Netz zurück und die 6 auf fünf bis sechs Meter, weil die harten Bälle durch die Mitte kommen.
 
 Und der Zuspieler bleibt vorne. Läuft er hinten mit abwehren, stellt danach niemand. Muss er doch einmal den ersten Ball spielen, ruft er "Stellen!", und wer dem Netz am nächsten ist, springt ein. Das ist dieselbe Idee wie beim "Hab!". Es geht immer darum, dass ein einziges Wort reicht, damit alle wissen, wer dran ist.
 
