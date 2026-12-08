@@ -1,5 +1,5 @@
 ---
-title: "Wer steht wo? Abwehr im Hobby-Volleyball"
+title: "Ich dachte, du nimmst ihn"
 date: "2026-12-08"
 categories:
   - "Anleitungen"
@@ -10,36 +10,42 @@ extra_js:
   - /assets/volleyball/volleyball.js
 ---
 
-In meiner Hobbyrunde stehen ständig zwei Leute am selben Fleck, und der Ball fällt genau zwischen die anderen. Also habe ich eine Taktiktafel gebaut. Du wählst Abwehrsystem, Zuspieler und Spielsituation, dann laufen die Spieler auf ihre Positionen.
+Es gibt diesen einen Moment, den jede Hobbyrunde kennt. Der Gegner schlägt, nicht einmal besonders hart. Der Ball fliegt genau zwischen zwei Spieler. Beide machen einen halben Schritt, beide bleiben stehen, und der Ball tupft in aller Ruhe auf den Hallenboden. Dann schauen sich die zwei an und sagen gleichzeitig: "Ich dachte, du nimmst ihn."
 
-## Die Tafel
+Schuld ist in diesem Moment niemand. Es hat nur keiner gewusst, wessen Ball das war. Und das liegt selten am Können. Es liegt daran, dass in den meisten Hobbyrunden nie jemand ausgemacht hat, wer wo steht.
 
-Links und rechts gelten aus eurer Sicht. Angriff links heißt, der gegnerische Angreifer steht eurer linken Seite gegenüber. Die Positionen sind Richtwerte, im Spiel verschiebt man sich ein, zwei Meter.
+Im Verein zeichnet das der Trainer auf eine Taktiktafel. In der Hobbyrunde gibt es keinen Trainer und keine Tafel, nur sechs Leute, die nach der Arbeit noch ein bisschen spielen wollen. Also habe ich die Tafel nachgebaut, für den Bildschirm.
 
-Die Farbflächen zeigen, wer für welchen Bereich zuständig ist. Vereinfacht nimmt den Ball, wer am nächsten steht. Blocker haben keinen eigenen Bereich. Der Zuspieler bekommt nur einen kleinen Streifen am Netz, damit er den ersten Ball möglichst nicht spielen muss. Bälle auf der Grenze nimmt, wer Richtung Feldmitte läuft. Und der ruft laut "Hab!".
+## Wessen Ball ist das?
+
+Oben ist das Netz, unten die Grundlinie, links und rechts gelten aus eurer Sicht. Du wählst das Abwehrsystem, wer stellt und was der Gegner gerade macht. Dann laufen die Spieler dorthin, wo sie hingehören.
+
+Die Farbflächen sind die eigentliche Antwort auf den Moment von vorhin. Sie zeigen, wer für welchen Bereich zuständig ist, und die Regel dahinter ist simpel. Wer am nächsten steht, nimmt den Ball. Blocker haben keinen eigenen Bereich, die sind mit dem Block beschäftigt. Der Zuspieler bekommt nur einen schmalen Streifen am Netz, weil er den zweiten Ball spielen soll und nicht den ersten.
 
 {% include volleyball/tafel.html %}
 
-## Mitte vor oder Mitte hinten?
+Was die Tafel nicht kann, ist die Grenze zwischen zwei Flächen auflösen. Dort hilft nur ein lautes "Hab!". Wer zur Feldmitte läuft, nimmt den Ball und ruft. Klingt banal. Probiert es trotzdem einmal einen ganzen Abend lang.
 
-Bei Mitte vor rückt die 6 bis etwa zur 3-m-Linie vor und holt kurze Bälle und Lupfer hinter dem Block. Ein Lupfer ist ein Ball, den der Angreifer kurz über den Block legt. 5 und 1 stehen tief in den Ecken. Das passt, wenn ihr blockt und der Gegner oft weich spielt. In den meisten Hobbyrunden ist das so, deshalb würde ich damit anfangen.
+## Die eine Entscheidung vor dem Spiel
 
-Bei Mitte hinten steht die 6 an der Grundlinie, 5 und 1 etwas weiter vorne an den Seitenlinien. Kurze Bälle nehmen die Vorderspieler, die gerade nicht blocken. Das lohnt sich, wenn der Gegner hart und lang schlägt oder euer Block kaum etwas hält.
+Bevor man über einzelne Bälle redet, muss eine Frage geklärt sein. Steht die 6 vorne oder hinten?
 
-Legt das System einmal pro Satz fest und stellt nur in Pausen um. Mitten in der Rallye umdenken geht schief, das habe ich oft genug gesehen.
+Bei "Mitte vor" rückt die 6 bis zur 3-m-Linie und holt die kurzen Bälle, die der Angreifer über den Block legt. 5 und 1 sichern tief in den Ecken. Bei "Mitte hinten" steht die 6 an der Grundlinie, und die kurzen Bälle übernehmen die Vorderspieler, die gerade nicht blocken.
 
-## Faustregeln
+Ich würde fast jeder Hobbyrunde zu "Mitte vor" raten. Die meisten Angriffe dort sind weich, oft absichtlich kurz, und genau diese Bälle landen sonst zwischen zwei Leuten. "Mitte hinten" lohnt sich erst, wenn drüben jemand steht, der wirklich hart und lang schlägt.
 
-- Blocken soll, wer es am besten kann, egal auf welcher Position.
-- Kann die Mitte nicht blocken, übernimmt der Zuspieler, falls er größer ist. Sonst lasst den Block weg.
-- Ohne Block gehen die Vorderspieler 2 bis 3 m vom Netz weg. Die 6 steht auf 5 bis 6 m, weil die harten Bälle durch die Mitte kommen.
-- Steht der Zuspieler vorne, blockt er mit. Danach ist er schon am Netz.
-- Der Zuspieler läuft nicht tief ins Feld, sonst stellt niemand. Muss er doch den ersten Ball spielen, ruft er "Stellen!" und wer am nächsten zum Netz steht, übernimmt.
+Wichtiger als die Wahl selbst ist, dass alle dieselbe getroffen haben. Einmal pro Satz festlegen, nur in der Pause ändern. Wer mitten in der Rallye umdenkt, steht wieder neben jemandem und schaut dem Ball nach.
 
-## Quiz
+## Was sonst noch hilft
 
-Zwei Arten von Fragen kommen gemischt. Entweder tippst du ins Feld, wo ein Spieler steht, oder du wählst, wer einen bestimmten Ball nimmt. Danach zeigt die Tafel die Lösung mit allen Bereichen.
+Blocken soll, wer es am besten kann, nicht wer zufällig vorne Mitte steht. Kann die Mitte nicht blocken, übernimmt der Zuspieler, wenn er größer ist. Sonst lasst den Block weg. Dann gehen die Vorderspieler zwei, drei Meter vom Netz zurück und die 6 auf fünf bis sechs Meter, weil die harten Bälle durch die Mitte kommen.
+
+Und der Zuspieler bleibt vorne. Läuft er hinten mit abwehren, stellt danach niemand. Muss er doch einmal den ersten Ball spielen, ruft er "Stellen!", und wer dem Netz am nächsten ist, springt ein. Das ist dieselbe Idee wie beim "Hab!". Es geht immer darum, dass ein einziges Wort reicht, damit alle wissen, wer dran ist.
+
+## Probe aufs Exempel
+
+Lesen ist das eine. Ob es sitzt, merkt man erst, wenn man selbst entscheiden muss. Das Quiz stellt dir zwei Arten von Fragen: Wo steht ein bestimmter Spieler, und wer nimmt diesen Ball? Danach zeigt die Tafel die Lösung mit allen Bereichen.
 
 {% include volleyball/quiz.html %}
 
-Im Verein kommt mehr dazu: Annahme mit nur zwei oder drei Spielern, ein Zuspieler, der von hinten nach vorne läuft, und ein Libero. Für die Hobbyrunde reicht das hier.
+Im Verein kommt noch einiges dazu, ein Libero etwa oder ein Zuspieler, der von hinten nach vorne läuft. Für die Hobbyrunde braucht es das nicht. Es braucht nur, dass beim nächsten Ball zwischen zwei Leuten einer von beiden vorher weiß, dass es seiner ist. Und dass er es sagt.
