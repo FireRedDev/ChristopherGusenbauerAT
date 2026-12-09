@@ -72,6 +72,9 @@
   box-shadow: 0 6px 20px rgba(255, 116, 109, 0.3);
 }
 
+.vb .vb-seg button.on:hover,
+.vb .vb-pri:hover { color: var(--night-950); }
+
 .vb .vb-pri { font-size: 1rem; padding: 0.65rem 1.4rem; }
 
 .vb .vb-qb button.ok { background: #3fae7c; border-color: #3fae7c; color: var(--night-950); }

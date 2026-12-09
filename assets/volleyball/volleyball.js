@@ -17,18 +17,82 @@ const AN = {3:{4:[1.5,4],3:[5.5,0.8],2:[7.5,4],5:[2.5,7.5],6:[4.5,5.2],1:[6.5,7.
 const O2 = {links:{2:[6.8,1.6]},mitte:{2:[7.2,1.4]}};
 const O2H = {links:{2:[6.6,2.5]},mitte:{2:[7,2.4]}};
 const A = {links:1.5,mitte:4.5,rechts:7.5};
-const C = {
+// Texte je Sprache
+const T = {
+de:{
+C:{
 grund:{vor:"Nach eigenem Aufschlag: vorne drei blockbereit am Netz, die 6 auf etwa 3,5 m für kurze Bälle, 5 und 1 tief in den Ecken.",hinten:"Nach eigenem Aufschlag: vorne drei blockbereit am Netz, die 6 tief an der Grundlinie, 5 und 1 etwas weiter vorne an den Seitenlinien."},
 links:{vor:"4 und 3 blocken. Die 6 steht direkt hinter dem Block für Lupfer, 2 löst sich vom Netz für kurze Diagonalbälle, 5 und 1 decken tief.",hinten:"4 und 3 blocken. 5 deckt die Linie, 1 die Diagonale, die 6 nimmt die langen Bälle. 2 löst sich vom Netz für kurze Bälle."},
 mitte:{vor:"3 blockt allein. 4 und 2 gehen vom Netz weg, die 6 sichert direkt hinter dem Block, 5 und 1 decken tief.",hinten:"3 blockt allein. 4 und 2 nehmen die kurzen Bälle links und rechts, 5 und 1 die Seiten, die 6 hinten tief."},
-rechts:{vor:"2 und 3 blocken. Die 6 steht hinter dem Block für Lupfer, 4 löst sich vom Netz, 1 und 5 decken tief.",hinten:"2 und 3 blocken. 1 deckt die Linie, 5 die Diagonale, die 6 nimmt die langen Bälle. 4 löst sich vom Netz für kurze Bälle."}
-};
-const C2 = {
+rechts:{vor:"2 und 3 blocken. Die 6 steht hinter dem Block für Lupfer, 4 löst sich vom Netz, 1 und 5 decken tief.",hinten:"2 und 3 blocken. 1 deckt die Linie, 5 die Diagonale, die 6 nimmt die langen Bälle. 4 löst sich vom Netz für kurze Bälle."}},
+C2:{
 links:{vor:"4 und 3 blocken. Die 6 steht hinter dem Block für Lupfer, 5 und 1 decken tief. Die 2 stellt und bleibt deshalb nah am Netz, statt tief abzuwehren.",hinten:"4 und 3 blocken. 5 deckt die Linie, 1 die Diagonale, die 6 die langen Bälle. Weil vorne sonst niemand frei ist, löst sich die 2 etwas vom Netz und nimmt kurze Bälle rechts. Spielt sie den ersten Ball, stellt die 3."},
-mitte:{vor:"3 blockt allein. 4 löst sich vom Netz, die 6 sichert hinter dem Block, 5 und 1 decken tief. Die 2 stellt und bleibt nah am Netz.",hinten:"3 blockt allein. 4 nimmt kurze Bälle links, die 2 löst sich etwas vom Netz und nimmt kurze Bälle rechts. 5 und 1 decken die Seiten, die 6 steht hinten tief. Spielt die 2 den ersten Ball, stellt die 3."}
-};
-const AC = {3:"Annahme in W-Form, gleich für beide Systeme. Die 3 stellt und steht schon am Netz, die anderen fünf nehmen an.",2:"Annahme in W-Form, gleich für beide Systeme. Die 2 stellt und wartet rechts am Netz, die anderen fünf nehmen an. Die Reihenfolge links-rechts und vorne-hinten bleibt eingehalten."};
-const SN = z => " Der Zuspieler ("+z+") blockt mit und steht danach direkt am Netz zum Stellen.";
+mitte:{vor:"3 blockt allein. 4 löst sich vom Netz, die 6 sichert hinter dem Block, 5 und 1 decken tief. Die 2 stellt und bleibt nah am Netz.",hinten:"3 blockt allein. 4 nimmt kurze Bälle links, die 2 löst sich etwas vom Netz und nimmt kurze Bälle rechts. 5 und 1 decken die Seiten, die 6 steht hinten tief. Spielt die 2 den ersten Ball, stellt die 3."}},
+AC:{3:"Annahme in W-Form, gleich für beide Systeme. Die 3 stellt und steht schon am Netz, die anderen fünf nehmen an.",2:"Annahme in W-Form, gleich für beide Systeme. Die 2 stellt und wartet rechts am Netz, die anderen fünf nehmen an. Die Reihenfolge links-rechts und vorne-hinten bleibt eingehalten."},
+SN:z=>" Der Zuspieler ("+z+") blockt mit und steht danach direkt am Netz zum Stellen.",
+NB:{links4:["Die 4 blockt nicht, deshalb blockt die 3 allein außen an der Linie."," Die 4 löst sich vom Netz und nimmt kurze Bälle links."],
+links3:["Die 3 blockt nicht, deshalb blockt die 4 allein."," Die 3 löst sich vom Netz und nimmt kurze Bälle in der Mitte und auf der Diagonalen."],
+mitte3:["Die 3 blockt nicht, deshalb rückt die 2 zum Block in die Mitte."," Die 3 löst sich vom Netz und nimmt kurze Bälle rechts."],
+rechts2:["Die 2 blockt nicht, deshalb blockt die 3 allein außen."," Die 2 löst sich vom Netz und nimmt kurze Bälle rechts."],
+rechts3:["Die 3 blockt nicht, deshalb blockt die 2 allein."," Die 3 löst sich vom Netz und nimmt kurze Bälle in der Mitte und auf der Diagonalen."]},
+SUF:{vor:" Die 6 sichert hinter dem Block, 5 und 1 decken tief.",hinten:" 5 und 1 decken die Seiten, die 6 steht hinten tief."},
+setterStays:nb=>" Die "+nb+" bleibt als Zuspieler knapp hinter dem Netz und nimmt nur Bälle direkt am Netz, damit sie danach stellen kann.",
+dig:" Die 2 löst sich etwas vom Netz und nimmt kurze Bälle rechts. Spielt sie den ersten Ball, stellt die 3.",
+grundRep:['vorne drei blockbereit','vorne die Blocker blockbereit'],
+grundSetter:nb=>" Die "+nb+" kann nicht blocken, bleibt als Zuspieler aber knapp hinter dem Netz.",
+grundOther:nb=>" Die "+nb+" kann nicht blocken und steht deshalb schon etwas weiter vom Netz weg.",
+noNeed:nb=>" Die "+nb+" müsste hier ohnehin nicht blocken.",
+chipNb:nb=>'die '+nb+' blockt nicht',
+UI:{vor:'Mitte vor',hinten:'Mitte hinten',3:'stellt von 3',2:'stellt von 2',annahme:'Annahme',grund:'Grundstellung',links:'Angriff links',mitte:'Angriff Mitte',rechts:'Angriff rechts',
+gSys:'Abwehrsystem',gSet:'Zuspieler',gNob:'Wer vorne kann nicht blocken?',gZon:'Zuständigkeitsbereiche',gSit:'Situation',
+nob0:'alle können',nob4:'die 4',nob3:'die 3',nob2:'die 2',show:'anzeigen',hide:'ausblenden',
+lgFront:'vorne (4, 3, 2)',lgBack:'hinten (5, 6, 1)',lgSetter:'Zuspieler',lgAtk:'gegnerischer Angriff',lgBlock:'blockt gerade',lgNob:'kann nicht blocken',
+net:'Netz',base:'Grundlinie',left:'links',right:'rechts',courtAria:'Eigene Feldhälfte von oben, Netz oben',nowAria:'Aktive Auswahl',
+qStart:'Quiz starten',qNext:'Nächste Frage',qAria:'Quiz-Spielfeld'},
+posQ:(k,setter,nob)=>{let r=setter?' (Zuspieler)':'';if(nob)r+=r?', kann nicht blocken':' (kann nicht blocken)';return 'Tippe ins Feld: Wo steht die '+k+r+'?';},
+ballQ:'Wer nimmt diesen Ball?',ok:'Richtig. ',no:'Nicht ganz. ',
+ballMsg:o=>'Den Ball nimmt die '+o+'.',blockMsg:k=>' Die '+k+' blockt gerade und hat keinen eigenen Bereich.',
+score:(r,n)=>r+' von '+n+' richtig',
+missMsg:(d,k)=>'Du lagst etwa '+d.toFixed(1).replace('.',',')+' m daneben. Das Kreuz ist dein Tipp, die '+k+' zeigt die richtige Stelle.'
+},
+en:{
+C:{
+grund:{vor:"After your own serve: the three front players are ready to block at the net, 6 at about 3.5 m for short balls, 5 and 1 deep in the corners.",hinten:"After your own serve: the three front players are ready to block at the net, 6 deep at the baseline, 5 and 1 a little further forward along the sidelines."},
+links:{vor:"4 and 3 block. 6 stands right behind the block for tips, 2 comes off the net for short cross-court balls, 5 and 1 cover deep.",hinten:"4 and 3 block. 5 covers the line, 1 the diagonal, 6 takes the long balls. 2 comes off the net for short balls."},
+mitte:{vor:"3 blocks alone. 4 and 2 move off the net, 6 backs up directly behind the block, 5 and 1 cover deep.",hinten:"3 blocks alone. 4 and 2 take the short balls left and right, 5 and 1 the sides, 6 deep at the back."},
+rechts:{vor:"2 and 3 block. 6 stands behind the block for tips, 4 comes off the net, 1 and 5 cover deep.",hinten:"2 and 3 block. 1 covers the line, 5 the diagonal, 6 takes the long balls. 4 comes off the net for short balls."}},
+C2:{
+links:{vor:"4 and 3 block. 6 stands behind the block for tips, 5 and 1 cover deep. 2 is the setter and therefore stays close to the net instead of digging deep.",hinten:"4 and 3 block. 5 covers the line, 1 the diagonal, 6 the long balls. Since nobody else is free at the front, 2 comes slightly off the net and takes short balls on the right. If 2 plays the first ball, 3 sets."},
+mitte:{vor:"3 blocks alone. 4 comes off the net, 6 backs up behind the block, 5 and 1 cover deep. 2 is the setter and stays close to the net.",hinten:"3 blocks alone. 4 takes short balls on the left, 2 comes slightly off the net and takes short balls on the right. 5 and 1 cover the sides, 6 stays deep. If 2 plays the first ball, 3 sets."}},
+AC:{3:"Serve receive in a W formation, the same for both systems. 3 is the setter and is already at the net, the other five receive.",2:"Serve receive in a W formation, the same for both systems. 2 is the setter and waits on the right at the net, the other five receive. The left-right and front-back order is kept."},
+SN:z=>" The setter ("+z+") blocks too and is then right at the net to set.",
+NB:{links4:["4 doesn't block, so 3 blocks alone on the outside at the line."," 4 comes off the net and takes short balls on the left."],
+links3:["3 doesn't block, so 4 blocks alone."," 3 comes off the net and takes short balls in the middle and on the diagonal."],
+mitte3:["3 doesn't block, so 2 moves to the middle to block."," 3 comes off the net and takes short balls on the right."],
+rechts2:["2 doesn't block, so 3 blocks alone on the outside."," 2 comes off the net and takes short balls on the right."],
+rechts3:["3 doesn't block, so 2 blocks alone."," 3 comes off the net and takes short balls in the middle and on the diagonal."]},
+SUF:{vor:" 6 backs up behind the block, 5 and 1 cover deep.",hinten:" 5 and 1 cover the sides, 6 stays deep."},
+setterStays:nb=>" As the setter, "+nb+" stays just behind the net and only takes balls right at the net, so they can set afterwards.",
+dig:" 2 comes slightly off the net and takes short balls on the right. If 2 plays the first ball, 3 sets.",
+grundRep:['the three front players are ready to block','the blockers are ready to block'],
+grundSetter:nb=>" "+nb+" can't block, but as the setter stays just behind the net.",
+grundOther:nb=>" "+nb+" can't block and therefore stands a bit further off the net.",
+noNeed:nb=>" "+nb+" wouldn't have to block here anyway.",
+chipNb:nb=>nb+" doesn't block",
+UI:{vor:'Middle up',hinten:'Middle back',3:'sets from 3',2:'sets from 2',annahme:'Serve receive',grund:'Base position',links:'Attack left',mitte:'Attack middle',rechts:'Attack right',
+gSys:'Defense system',gSet:'Setter',gNob:"Who at the front can't block?",gZon:'Zones of responsibility',gSit:'Situation',
+nob0:'everyone can',nob4:'4',nob3:'3',nob2:'2',show:'show',hide:'hide',
+lgFront:'front (4, 3, 2)',lgBack:'back (5, 6, 1)',lgSetter:'setter',lgAtk:'opposing attack',lgBlock:'blocking',lgNob:"can't block",
+net:'Net',base:'Baseline',left:'left',right:'right',courtAria:'Own half of the court from above, net at the top',nowAria:'Current selection',
+qStart:'Start quiz',qNext:'Next question',qAria:'Quiz court'},
+posQ:(k,setter,nob)=>{let r=setter?' (setter)':'';if(nob)r+=r?", can't block":" (can't block)";return 'Tap the court: where does player '+k+r+' stand?';},
+ballQ:'Who takes this ball?',ok:'Correct. ',no:'Not quite. ',
+ballMsg:o=>'Player '+o+' takes this ball.',blockMsg:k=>' Player '+k+' is blocking and has no zone of their own.',
+score:(r,n)=>r+' of '+n+' correct',
+missMsg:(d,k)=>'You were about '+d.toFixed(1)+' m off. The cross is your guess, player '+k+' shows the right spot.'
+}};
+let lang='de';try{if(localStorage.getItem('vb-lang')==='en')lang='en';}catch(e){}
+const L=()=>T[lang];
 const NS = "http://www.w3.org/2000/svg";
 const X = v => 50+v*33.33, Y = v => 40+v*33.33;
 const isFront = k => k==4||k==3||k==2;
@@ -43,14 +107,12 @@ const g = $('vb-players'); const els = {};
 
 const BL = {links:['4','3'],mitte:['3'],rechts:['2','3']};
 const NB = {
-links:{4:{p:{3:[1.6,0.5],4:[1.5,3]},b:['3'],c1:"Die 4 blockt nicht, deshalb blockt die 3 allein außen an der Linie.",c2:" Die 4 löst sich vom Netz und nimmt kurze Bälle links."},
-3:{p:{4:[1.4,0.5],3:[5,2.5]},ps:[3.5,1.6],b:['4'],c1:"Die 3 blockt nicht, deshalb blockt die 4 allein.",c2:" Die 3 löst sich vom Netz und nimmt kurze Bälle in der Mitte und auf der Diagonalen."}},
-mitte:{3:{p:{2:[4.5,0.5],3:[6.8,2.6]},ps:[6.6,1.6],b:['2'],c1:"Die 3 blockt nicht, deshalb rückt die 2 zum Block in die Mitte.",c2:" Die 3 löst sich vom Netz und nimmt kurze Bälle rechts."}},
-rechts:{2:{p:{3:[7.4,0.5],2:[7.5,3]},ps:[6.2,1.8],b:['3'],c1:"Die 2 blockt nicht, deshalb blockt die 3 allein außen.",c2:" Die 2 löst sich vom Netz und nimmt kurze Bälle rechts."},
-3:{p:{2:[7.6,0.5],3:[4,2.5]},ps:[5.5,1.6],b:['2'],c1:"Die 3 blockt nicht, deshalb blockt die 2 allein.",c2:" Die 3 löst sich vom Netz und nimmt kurze Bälle in der Mitte und auf der Diagonalen."}}
+links:{4:{p:{3:[1.6,0.5],4:[1.5,3]},b:['3']},
+3:{p:{4:[1.4,0.5],3:[5,2.5]},ps:[3.5,1.6],b:['4']}},
+mitte:{3:{p:{2:[4.5,0.5],3:[6.8,2.6]},ps:[6.6,1.6],b:['2']}},
+rechts:{2:{p:{3:[7.4,0.5],2:[7.5,3]},ps:[6.2,1.8],b:['3']},
+3:{p:{2:[7.6,0.5],3:[4,2.5]},ps:[5.5,1.6],b:['2']}}
 };
-const SUF = {vor:" Die 6 sichert hinter dem Block, 5 und 1 decken tief.",hinten:" 5 und 1 decken die Seiten, die 6 steht hinten tief."};
-const LB = {vor:'Mitte vor',hinten:'Mitte hinten',3:'stellt von 3',2:'stellt von 2',annahme:'Annahme',grund:'Grundstellung',links:'Angriff links',mitte:'Angriff Mitte',rechts:'Angriff rechts'};
 
 // Wer ist für Punkt (cx, cy) zuständig: nächster Nicht-Blocker, der Zuspieler nur direkt bei sich
 function ownerAt(d,ex,dig,zz,cx,cy){
@@ -80,16 +142,16 @@ function calc(s,z,t,nb){
   return {d,bl,dig,zd:dig&&!bl.includes('2'),fix};}
 
 function capFor(s,z,t,nb){
-  const {bl,dig,fix}=calc(s,z,t,nb);let c;
-  if(t==='annahme')c=AC[z];
-  else if(fix){c=fix.c1+(nb===z?" Die "+nb+" bleibt als Zuspieler knapp hinter dem Netz und nimmt nur Bälle direkt am Netz, damit sie danach stellen kann.":fix.c2)+SUF[s];if(nb!==z&&bl.includes(z))c+=SN(z);if(dig)c+=" Die 2 löst sich etwas vom Netz und nimmt kurze Bälle rechts. Spielt sie den ersten Ball, stellt die 3.";}
-  else if(z==='2'&&C2[t])c=C2[t][s];
-  else{c=C[t][s];if(t==='rechts'||(z==='3'&&(t==='links'||t==='mitte')))c+=SN(z);}
-  if(t==='grund'&&nb!=='0'){c=c.replace('vorne drei blockbereit','vorne die Blocker blockbereit');c+=nb===z?" Die "+nb+" kann nicht blocken, bleibt als Zuspieler aber knapp hinter dem Netz.":" Die "+nb+" kann nicht blocken und steht deshalb schon etwas weiter vom Netz weg.";}
-  if(!fix&&nb!=='0'&&BL[t])c+=" Die "+nb+" müsste hier ohnehin nicht blocken.";
+  const {bl,dig,fix}=calc(s,z,t,nb),l=L();let c;
+  if(t==='annahme')c=l.AC[z];
+  else if(fix){const f=l.NB[t+nb];c=f[0]+(nb===z?l.setterStays(nb):f[1])+l.SUF[s];if(nb!==z&&bl.includes(z))c+=l.SN(z);if(dig)c+=l.dig;}
+  else if(z==='2'&&l.C2[t])c=l.C2[t][s];
+  else{c=l.C[t][s];if(t==='rechts'||(z==='3'&&(t==='links'||t==='mitte')))c+=l.SN(z);}
+  if(t==='grund'&&nb!=='0'){c=c.replace(l.grundRep[0],l.grundRep[1]);c+=nb===z?l.grundSetter(nb):l.grundOther(nb);}
+  if(!fix&&nb!=='0'&&BL[t])c+=l.noNeed(nb);
   return c;}
 
-function chips(s,z,t,nb){const n=[LB[s],LB[z],LB[t]];if(nb!=='0'&&t!=='annahme')n.push('die '+nb+' blockt nicht');return n.map(x=>'<span>'+x+'</span>').join('');}
+function chips(s,z,t,nb){const u=L().UI,n=[u[s],u[z],u[t]];if(nb!=='0'&&t!=='annahme')n.push(L().chipNb(nb));return n.map(x=>'<span>'+x+'</span>').join('');}
 
 // Taktiktafel
 let s='vor',z='3',t='grund',nb='0',zn='1';
@@ -114,13 +176,25 @@ function wire(id,f){
   const bs=document.querySelectorAll('#'+id+' button');
   bs.forEach(b=>{b.setAttribute('aria-pressed',b.classList.contains('on'));b.addEventListener('click',()=>{f(b.dataset.v);bs.forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b);});draw();});});}
 wire('vb-sys',v=>s=v);wire('vb-set',v=>z=v);wire('vb-sit',v=>t=v);wire('vb-nob',v=>nb=v);wire('vb-zon',v=>zn=v);
-draw();
+
+// Sprachumschalter: setzt alle festen Beschriftungen und zeichnet Tafel und Quiz neu
+let relang=()=>{};
+function setLang(v){
+  lang=v;try{localStorage.setItem('vb-lang',v);}catch(e){}
+  const u=L().UI;
+  document.querySelectorAll('.vb[lang]').forEach(e=>e.setAttribute('lang',v));
+  document.querySelectorAll('.vb [data-t]').forEach(e=>{if(u[e.dataset.t]!==undefined)e.textContent=u[e.dataset.t];});
+  document.querySelectorAll('.vb [data-ta]').forEach(e=>e.setAttribute('aria-label',u[e.dataset.ta]));
+  document.querySelectorAll('.vb-lang button').forEach(b=>{const on=b.dataset.lang===v;b.classList.toggle('on',on);b.setAttribute('aria-pressed',on);});
+  draw();relang();}
+document.querySelectorAll('.vb-lang button').forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.lang)));
+setLang(lang);
 
 // Quiz
 const qsvg=$('vb-qsvg');
 if(!qsvg)return;
 const TXT=(x,y,a,s)=>'<text x="'+x+'" y="'+y+'" fill="'+COL.line+'" font-size="13" font-family="Arial,sans-serif"'+(a?' text-anchor="'+a+'"':'')+'>'+s+'</text>';
-const COURT='<rect x="50" y="40" width="300" height="300" fill="'+COL.court+'"/><g data-q="z"></g><rect x="50" y="40" width="300" height="300" fill="none" stroke="'+COL.line+'" stroke-width="2.5"/><line x1="50" y1="140" x2="350" y2="140" stroke="'+COL.line+'" stroke-width="2.5"/><line x1="30" y1="40" x2="370" y2="40" stroke="'+COL.line+'" stroke-width="5"/>'+TXT(372,28,'end','Netz')+TXT(356,136,'','3 m')+TXT(50,362,'','links')+TXT(350,362,'end','rechts')+'<g data-q="p"></g><g data-q="m"></g>';
+const COURT=()=>'<rect x="50" y="40" width="300" height="300" fill="'+COL.court+'"/><g data-q="z"></g><rect x="50" y="40" width="300" height="300" fill="none" stroke="'+COL.line+'" stroke-width="2.5"/><line x1="50" y1="140" x2="350" y2="140" stroke="'+COL.line+'" stroke-width="2.5"/><line x1="30" y1="40" x2="370" y2="40" stroke="'+COL.line+'" stroke-width="5"/>'+TXT(372,28,'end',L().UI.net)+TXT(356,136,'','3 m')+TXT(50,362,'',L().UI.left)+TXT(350,362,'end',L().UI.right)+'<g data-q="p"></g><g data-q="m"></g>';
 const part=n=>qsvg.querySelector('[data-q="'+n+'"]');
 const pick=a=>a[Math.floor(Math.random()*a.length)];
 let Q=null,right=0,total=0,raf=0;
@@ -152,14 +226,12 @@ function newQ(){
   const q={s:pick(['vor','hinten']),z:pick(['3','2']),t:pick(['annahme','links','mitte','rechts','links','mitte','rechts']),nb:pick(['0','0','0','4','3','2'])};
   if(q.t==='annahme')q.nb='0';
   Object.assign(q,calc(q.s,q.z,q.t,q.nb));q.type=type;q.done=false;
-  qsvg.innerHTML=COURT;
+  qsvg.innerHTML=COURT();
   if(A[q.t]!==undefined)qsvg.insertAdjacentHTML('beforeend','<circle cx="'+X(A[q.t])+'" cy="18" r="9" fill="'+COL.atk+'" stroke="'+COL.line+'" stroke-width="2"/>');
   const qp=part('p');
   if(q.type==='pos'){
     q.k=pick(Object.keys(q.d));
     qp.innerHTML=Object.keys(q.d).filter(k=>k!==q.k).map(k=>pl(k,q.d[k],q)).join('');
-    let role=q.k===q.z?' (Zuspieler)':'';if(q.k===q.nb&&q.t!=='annahme')role+=role?', kann nicht blocken':' (kann nicht blocken)';
-    $('vb-qq').textContent='Tippe ins Feld: Wo steht die '+q.k+role+'?';
     $('vb-qa').innerHTML='';
   }else{
     let x,y,o;for(let n=0;n<200;n++){x=.4+Math.random()*8.2;y=.6+Math.random()*8;o=ownerAt(q.d,q.bl,q.zd,q.z,x,y);
@@ -167,28 +239,32 @@ function newQ(){
     q.x=x;q.y=y;q.o=o;
     qp.innerHTML=Object.keys(q.d).map(k=>pl(k,q.d[k],q)).join('');
     flight(x,y,q);
-    $('vb-qq').textContent='Wer nimmt diesen Ball?';
     $('vb-qa').innerHTML=['4','3','2','5','6','1'].map(k=>'<button type="button" data-k="'+k+'">'+k+'</button>').join('');
     document.querySelectorAll('#vb-qa button').forEach(b=>b.addEventListener('click',()=>answerBall(b.dataset.k)));
   }
-  $('vb-qsc').innerHTML=chips(q.s,q.z,q.t,q.nb);
   const f=$('vb-qf');f.hidden=true;f.className='vb-fb';
   $('vb-qnext').hidden=true;
-  Q=q;}
+  Q=q;qText();}
+
+// Fragetext, Auswahl-Chips und Rückmeldung in der aktuellen Sprache
+function qText(){
+  const q=Q,l=L();if(!q)return;
+  $('vb-qq').textContent=q.type==='pos'?l.posQ(q.k,q.k===q.z,q.k===q.nb&&q.t!=='annahme'):l.ballQ;
+  $('vb-qsc').innerHTML=chips(q.s,q.z,q.t,q.nb);
+  if(q.done){const f=$('vb-qf');f.innerHTML='';const b=document.createElement('b');b.textContent=q.ok?l.ok:l.no;const m=q.msg(l);f.append(b,document.createTextNode((m?m+' ':'')+capFor(q.s,q.z,q.t,q.nb)));}
+  if(total)$('vb-qs').textContent=l.score(right,total);}
 
 function reveal(ok,msg){
   const q=Q;q.done=true;total++;if(ok)right++;
   part('z').innerHTML=zoneHTML(q.d,q.bl,q.zd,q.z);
   const f=$('vb-qf');f.hidden=false;f.className='vb-fb '+(ok?'ok':'no');
-  f.innerHTML='';const b=document.createElement('b');b.textContent=ok?'Richtig. ':'Nicht ganz. ';f.append(b,document.createTextNode(msg+' '+capFor(q.s,q.z,q.t,q.nb)));
-  $('vb-qs').textContent=right+' von '+total+' richtig';
+  q.ok=ok;q.msg=msg;qText();
   $('vb-qnext').hidden=false;}
 
 function answerBall(k){
   if(!Q||Q.done)return;const q=Q;const ok=k===q.o;
   document.querySelectorAll('#vb-qa button').forEach(b=>{if(b.dataset.k===q.o)b.classList.add('ok');else if(b.dataset.k===k)b.classList.add('no');});
-  let msg=ok?'':'Den Ball nimmt die '+q.o+'.';if(!ok&&q.bl.includes(k))msg+=' Die '+k+' blockt gerade und hat keinen eigenen Bereich.';
-  reveal(ok,msg);}
+  reveal(ok,l=>ok?'':l.ballMsg(q.o)+(q.bl.includes(k)?l.blockMsg(k):''));}
 
 qsvg.addEventListener('click',e=>{
   if(!Q||Q.done||Q.type!=='pos')return;
@@ -197,8 +273,10 @@ qsvg.addEventListener('click',e=>{
   const ok=dist<=1.5;
   part('m').innerHTML='<g transform="translate('+m.x+','+m.y+')" stroke="'+COL.line+'" stroke-width="4" stroke-linecap="round"><path d="M-9-9L9 9M9-9L-9 9"/></g>';
   part('p').insertAdjacentHTML('beforeend',pl(Q.k,c,Q));
-  reveal(ok,ok?'':'Du lagst etwa '+dist.toFixed(1).replace('.',',')+' m daneben. Das Kreuz ist dein Tipp, die '+Q.k+' zeigt die richtige Stelle.');});
+  const k=Q.k;reveal(ok,l=>ok?'':l.missMsg(dist,k));});
 
 $('vb-qstart').addEventListener('click',()=>{$('vb-qbox').hidden=false;$('vb-qstart').hidden=true;newQ();});
 $('vb-qnext').addEventListener('click',newQ);
+// Bei Sprachwechsel: Feldbeschriftung im Quiz tauschen, Texte neu setzen
+relang=()=>{const u=L().UI,tx=qsvg.querySelectorAll(':scope > text');if(tx.length===4){tx[0].textContent=u.net;tx[2].textContent=u.left;tx[3].textContent=u.right;}qText();};
 })();
