@@ -32,6 +32,17 @@
   box-shadow: var(--shadow-card);
 }
 
+/* Sprachumschalter: zwei Flaggen rechts über dem Spielfeld */
+.vb-lang { display: flex; justify-content: flex-end; gap: 0.4rem; margin-bottom: 0.5rem; }
+.vb .vb-lang button {
+  display: grid; place-items: center;
+  width: 2.75rem; height: 2.75rem; padding: 0;
+  border: 0; border-radius: var(--radius-sm); background: transparent;
+}
+.vb .vb-lang button:hover svg { box-shadow: 0 0 0 2px rgba(255, 255, 255, 0.7); }
+.vb-lang svg { width: 1.9rem; height: 1.27rem; border-radius: 2px; box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.35); }
+.vb .vb-lang button.on svg { box-shadow: 0 0 0 2px var(--amber-300); }
+
 .vb-board svg { display: block; width: 100%; height: auto; }
 
 .vb-ctl { display: grid; gap: 1rem; }
